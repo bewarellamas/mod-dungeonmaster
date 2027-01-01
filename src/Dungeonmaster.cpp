@@ -2,6 +2,7 @@
  * Copyright (C) 2016+ AzerothCore <www.azerothcore.org>, released under GNU AGPL v3 license: https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE-AGPL3
  */
 
+#include "PlayerMovementMgr.h"
 #include "ScriptMgr.h"
 #include "Player.h"
 #include "Config.h"
@@ -285,7 +286,7 @@ public:
         float orientation = area->target_Orientation;
 
 
-        player->TeleportTo(mapid, x, y, z, orientation, 0, nullptr, mapid == player->GetMapId());
+        player->GetMovementMgr().TeleportTo(mapid, x, y, z, orientation, 0, nullptr, mapid == player->GetMapId());
 
     }
 
